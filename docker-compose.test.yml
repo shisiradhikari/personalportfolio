@@ -1,0 +1,9 @@
+# Throwaway database for backend tests: docker compose -f docker-compose.test.yml up -d
+name: portfolio-test
+services:
+  mongodb:
+    image: mongo:8
+    ports:
+      - "127.0.0.1:27018:27017"
+    tmpfs:
+      - /data/db

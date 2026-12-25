@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --primary: 0 58 62;
+    --on-primary: 255 255 255;
+    --secondary: 167 57 35;
+    --error: 186 26 26;
+    --surface: 250 249 246;
+    --surface-lowest: 255 255 255;
+    --surface-low: 244 243 240;
+    --surface-container: 239 238 235;
+    --surface-high: 233 232 229;
+    --on-surface: 27 28 26;
+    --on-surface-variant: 64 72 73;
+    --outline-variant: 191 200 201;
+    /* Changed by the A- / A+ buttons */
+    --reading-step: 0px;
+  }
+  .dark {
+    color-scheme: dark;
+    --primary: 150 208 214;
+    --on-primary: 0 54 58;
+    --secondary: 255 180 164;
+    --error: 255 180 171;
+    --surface: 18 20 18;
+    --surface-lowest: 13 15 13;
+    --surface-low: 27 28 26;
+    --surface-container: 31 32 30;
+    --surface-high: 41 42 41;
+    --on-surface: 227 226 223;
+    --on-surface-variant: 191 200 201;
+    --outline-variant: 64 72 73;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-surface font-sans text-on-surface antialiased selection:bg-primary/20;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex shrink-0 items-center justify-center gap-gutter-xs whitespace-nowrap rounded transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-primary px-gutter-lg py-gutter-sm text-label-lg text-on-primary hover:opacity-90 focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+  }
+  .btn-secondary {
+    @apply btn h-8 border border-outline-variant bg-surface-lowest px-gutter-md text-label-md text-on-surface hover:border-primary hover:text-primary;
+  }
+  .btn-icon {
+    @apply btn h-8 w-8 border border-outline-variant text-on-surface-variant hover:bg-surface-low hover:text-on-surface;
+  }
+  .btn-remove {
+    @apply btn h-8 w-8 border border-outline-variant text-on-surface-variant hover:border-error hover:text-error;
+  }
+  .link {
+    @apply rounded-sm text-label-md text-primary hover:underline;
+  }
+  .link-quiet {
+    @apply rounded-sm text-label-md text-on-surface-variant hover:text-primary;
+  }
+  .nav-link {
+    @apply rounded-sm text-label-lg text-on-surface-variant hover:text-primary;
+  }
+  .nav-link[aria-current='page'] {
+    @apply text-primary underline underline-offset-4;
+  }
+  .card {
+    @apply rounded-md border border-outline-variant bg-surface-low p-gutter-lg;
+  }
+  .chip {
+    @apply rounded-sm border border-outline-variant bg-surface-low px-gutter-sm py-gutter-xs text-label-sm text-on-surface;
+  }
+  .filter {
+    @apply inline-flex items-center rounded-sm border border-outline-variant bg-surface-low px-gutter-md py-gutter-xs text-label-sm text-on-surface transition-colors hover:border-primary hover:text-primary;
+  }
+  .filter[aria-pressed='true'],
+  .filter[aria-selected='true'] {
+    @apply border-primary bg-primary text-on-primary;
+  }
+  .field {
+    @apply w-full rounded-sm border border-outline-variant bg-surface-lowest px-gutter-md py-gutter-xs text-body-sm font-normal tracking-normal text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-error;
+  }
+  .field-label {
+    @apply flex flex-col gap-gutter-xs text-label-md text-on-surface;
+  }
+  .eyebrow {
+    @apply text-label-sm text-secondary;
+  }
+  .display {
+    @apply text-balance text-display-lg-mobile text-on-surface md:text-display-lg;
+  }
+  .section {
+    @apply flex flex-col gap-gutter-lg border-b border-outline-variant pb-gutter-xl;
+  }
+  .muted {
+    @apply text-body-sm text-on-surface-variant;
+  }
+  .reading {
+    @apply max-w-prose text-pretty font-body text-body-md text-on-surface;
+    font-size: calc(17px + var(--reading-step));
+    line-height: 1.65;
+  }
+  .reading-lg {
+    @apply max-w-prose text-pretty font-body text-body-lg text-on-surface;
+    font-size: calc(19px + var(--reading-step));
+    line-height: 1.58;
+  }
+  .status-banner {
+    @apply rounded-sm border border-primary/30 bg-primary/10 px-gutter-md py-gutter-sm text-body-sm text-primary;
+  }
+  .status-banner.is-error {
+    @apply border-error/40 bg-error/10 text-error;
+  }
+
+  /* Rendered Markdown */
+  .prose-article {
+    @apply flex flex-col gap-gutter-md;
+  }
+  .prose-article > p,
+  .prose-article li,
+  .prose-article td,
+  .prose-article th {
+    @apply reading;
+  }
+  .prose-article > p:first-child {
+    @apply reading-lg;
+  }
+  .prose-article h2 {
+    @apply mt-gutter-md text-headline-lg;
+  }
+  .prose-article h3 {
+    @apply mt-gutter-sm text-headline-md;
+  }
+  .prose-article h4 {
+    @apply text-title-lg;
+  }
+  .prose-article a {
+    @apply text-primary underline underline-offset-2;
+  }
+  .prose-article ul {
+    @apply list-disc pl-gutter-lg;
+  }
+  .prose-article ol {
+    @apply list-decimal pl-gutter-lg;
+  }
+  .prose-article blockquote {
+    @apply max-w-prose border-l-2 border-primary py-gutter-xs pl-gutter-lg font-body text-body-lg italic text-on-surface-variant;
+  }
+  .prose-article pre {
+    @apply overflow-x-auto rounded-md border border-outline-variant bg-surface-low p-gutter-md font-mono text-label-sm;
+  }
+  .prose-article :not(pre) > code {
+    @apply rounded-sm bg-surface-high px-1 font-mono text-[0.85em];
+  }
+  .prose-article figure {
+    @apply my-gutter-sm flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-low p-gutter-md;
+  }
+  .prose-article img {
+    @apply max-w-full rounded border border-outline-variant;
+  }
+  .prose-article figcaption {
+    @apply muted;
+  }
+  .prose-article table {
+    @apply block overflow-x-auto;
+  }
+  .prose-article th,
+  .prose-article td {
+    @apply border border-outline-variant px-gutter-sm py-gutter-xs text-left;
+  }
+  .prose-article hr {
+    @apply border-outline-variant;
+  }
+}
