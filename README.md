@@ -33,6 +33,17 @@ repositories pinned on the GitHub profile.
 1. Run it on a server behind an HTTPS proxy such as Caddy that forwards to `127.0.0.1:8080`.
 2. Set `COOKIE_SECURE=true` in `.env` and run `docker compose up -d`.
 
+## Deploy to Vercel
+
+`vercel.json` deploys the frontend and the backend together in one project. In the project settings,
+Root Directory must be empty and Framework Preset must be "Services". The database is MongoDB Atlas,
+whose network access list must allow Vercel (`0.0.0.0/0`).
+
+Set these environment variables in the project: `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`,
+`ADMIN_PASSWORD`, and optionally `GITHUB_USERNAME` and `GITHUB_TOKEN`.
+
+Images uploaded in the admin do not persist on Vercel, because its disk is temporary.
+
 ## Backup
 
 ```bash
